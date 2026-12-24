@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenho um presentinho pra você • 25 de Dezembro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Quicksand:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            wine: {
+              950: '#1A0407',
+              900: '#2E070D',
+              800: '#4A0B14',
+              700: '#6D111E',
+              600: '#8E1728',
+            },
+            cream: {
+              50: '#FFFDF9',
+              100: '#FDF8EE',
+              200: '#F7EEDB',
+            },
+            gold: {
+              200: '#F5E0A3',
+              300: '#E8C568',
+              400: '#D4AF37',
+              500: '#B58E22',
+              600: '#8C6B14',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #2E070D;
+      color: #2E070D;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #FDF8EE;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.82);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.22);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45), 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(212, 175, 55, 0), 0 14px 32px rgba(0, 0, 0, 0.42);
+      }
+    }
+
+    @keyframes sparkleRise {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.4) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-78px) scale(1.15) rotate(160deg);
+      }
+    }
+
+    @keyframes letterUnfold {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scaleY(0.76) rotateX(18deg);
+        transform-origin: top center;
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-4px) scaleY(1.02) rotateX(0deg);
+        transform-origin: top center;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1) rotateX(0deg);
+        transform-origin: top center;
+      }
+    }
+
+    @keyframes ribbonDrop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -28px) scale(0.75);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    @keyframes revealFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes lidOpen {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      45% {
+        transform: translateY(-18px) rotate(-6deg);
+      }
+      100% {
+        transform: translateY(-44px) translateX(-14px) rotate(-24deg);
+        opacity: 0.92;
+      }
+    }
+
+    @keyframes boxWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-3deg); }
+      40% { transform: rotate(3deg); }
+      60% { transform: rotate(-2deg); }
+      80% { transform: rotate(2deg); }
+    }
+
+    .animate-twinkle {
+      animation: twinkle var(--twinkle-dur, 2.8s) ease-in-out infinite;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .animate-pulse-gold {
+      animation: pulseSoft 2.6s ease-in-out infinite;
+    }
+
+    .curtain-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .curtain-stage.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(180deg, #4A0B14 0%, #2E070D 55%, #1A0407 100%);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .curtain-left {
+      left: 0;
+      transform: translateX(0);
+      border-right: 1px solid rgba(232, 197, 104, 0.35);
+    }
+
+    .curtain-right {
+      right: 0;
+      transform: translateX(0);
+      border-left: 1px solid rgba(232, 197, 104, 0.35);
+    }
+
+    .curtain-stage.open .curtain-left {
+      transform: translateX(-102%);
+    }
+
+    .curtain-stage.open .curtain-right {
+      transform: translateX(102%);
+    }
+
+    .curtain-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      transform: translateX(-50%) scaleY(0.15);
+      background: linear-gradient(180deg, transparent, #F5E0A3, #D4AF37, #F5E0A3, transparent);
+      box-shadow: 0 0 28px rgba(232, 197, 104, 0.9), 0 0 65px rgba(212, 175, 55, 0.55);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .curtain-stage.beam-on .curtain-beam {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .curtain-stage.open .curtain-beam {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(1.08);
+    }
+
+    .hero-leaving {
+      opacity: 0;
+      transform: scale(1.04);
+      filter: blur(4px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+      pointer-events: none;
+    }
+
+    .letter-unfolding {
+      animation: letterUnfold 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .ribbon-dropping {
+      animation: ribbonDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gift-lid.is-open {
+      animation: lidOpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .gift-box-btn.is-shaking {
+      animation: boxWiggle 0.45s ease-in-out;
+    }
+
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleRise var(--spark-dur, 1.8s) ease-out forwards;
+    }
+
+    .final-message-hidden {
+      display: none;
+      opacity: 0;
+    }
+
+    .final-message-revealed {
+      display: block;
+      animation: revealFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .paper-texture {
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(142, 23, 40, 0.04) 0%, transparent 45%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-300/40 selection:text-wine-900">
+
+  <canvas
+    id="snow-canvas"
+    class="fixed inset-0 z-30 pointer-events-none"
+    aria-hidden="true"
+  ></canvas>
+
+  <div id="curtain-stage" class="curtain-stage" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-beam"></div>
+  </div>
+
+  <button
+    id="music-toggle"
+    type="button"
+    aria-label="Controlar música Noite Feliz"
+    title="Noite Feliz"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-full border border-gold-400/50 bg-wine-900/90 px-4 py-2.5 text-cream-100 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-gold-300 hover:bg-wine-800 active:scale-95"
+  >
+    <span id="music-bars" class="flex items-end gap-[2.5px] h-4 w-4 justify-center" aria-hidden="true">
+      <span class="music-bar w-[2.5px] h-1.5 rounded-full bg-gold-300 transition-all duration-200"></span>
+      <span class="music-bar w-[2.5px] h-3 rounded-full bg-gold-300 transition-all duration-200"></span>
+      <span class="music-bar w-[2.5px] h-2 rounded-full bg-gold-300 transition-all duration-200"></span>
+    </span>
+    <span id="music-label" class="text-xs font-semibold tracking-wide text-gold-200">
+      Noite Feliz
+    </span>
+  </button>
+
+  <header
+    id="hero-section"
+    class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-5 py-12 text-center select-none"
+    style="background: radial-gradient(circle at 50% 35%, #5C0E19 0%, #2E070D 62%, #190306 100%);"
+  >
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full opacity-25 blur-3xl"
+      style="background: radial-gradient(circle, #E8C568 0%, rgba(212,175,55,0.15) 45%, transparent 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div id="hero-lights" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+
+    <div class="relative z-10 flex flex-col items-center max-w-xl mx-auto">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-wine-950/55 px-4 py-1.5 mb-6 shadow-inner backdrop-blur-sm"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-gold-300 animate-pulse"></span>
+        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gold-200">
+          25 de Dezembro • Feito pra você
+        </span>
+      </div>
+
+      <div class="animate-float-slow mb-5">
+        <svg
+          class="w-36 h-44 sm:w-44 sm:h-52 drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)]"
+          viewBox="0 0 180 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Árvore de Natal minimalista dourada e creme"
+        >
+          <defs>
+            <linearGradient id="treeGrad" x1="90" y1="24" x2="90" y2="185" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.96" />
+              <stop offset="55%" stop-color="#F5E0A3" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.78" />
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="90" y1="176" x2="90" y2="204" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#8C6B14" />
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="90" cy="206" rx="44" ry="6" fill="rgba(0,0,0,0.35)" />
+          <rect x="81" y="176" width="18" height="26" rx="3" fill="url(#trunkGrad)" />
+
+          <path
+            d="M90 34L44 96H66L34 138H60L26 178H154L120 138H146L114 96H136L90 34Z"
+            fill="url(#treeGrad)"
+            fill-opacity="0.16"
+            stroke="url(#treeGrad)"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+
+          <path
+            d="M62 84C78 93 104 93 120 83"
+            stroke="#F5E0A3"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-dasharray="3 4"
+          />
+          <path
+            d="M50 126C74 138 108 138 132 125"
+            stroke="#F5E0A3"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-dasharray="3 4"
+          />
+          <path
+            d="M40 164C72 177 112 177 142 163"
+            stroke="#F5E0A3"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-dasharray="3 4"
+          />
+
+          <circle cx="72" cy="74" r="3.5" fill="#FFFDF9" class="animate-twinkle" style="--twinkle-dur: 2.2s; --twinkle-delay: 0.1s;" />
+          <circle cx="108" cy="78" r="3.5" fill="#E8C568" class="animate-twinkle" style="--twinkle-dur: 2.7s; --twinkle-delay: 0.5s;" />
+          <circle cx="58" cy="116" r="4" fill="#E8C568" class="animate-twinkle" style="--twinkle-dur: 2.4s; --twinkle-delay: 0.8s;" />
+          <circle cx="92" cy="112" r="3.5" fill="#FFFDF9" class="animate-twinkle" style="--twinkle-dur: 3.1s; --twinkle-delay: 0.3s;" />
+          <circle cx="122" cy="118" r="4" fill="#FFFDF9" class="animate-twinkle" style="--twinkle-dur: 2.5s; --twinkle-delay: 1.1s;" />
+          <circle cx="48" cy="156" r="4" fill="#FFFDF9" class="animate-twinkle" style="--twinkle-dur: 2.9s; --twinkle-delay: 0.6s;" />
+          <circle cx="82" cy="152" r="4" fill="#E8C568" class="animate-twinkle" style="--twinkle-dur: 2.3s; --twinkle-delay: 1.3s;" />
+          <circle cx="114" cy="156" r="3.5" fill="#FFFDF9" class="animate-twinkle" style="--twinkle-dur: 2.8s; --twinkle-delay: 0.2s;" />
+          <circle cx="134" cy="154" r="4" fill="#E8C568" class="animate-twinkle" style="--twinkle-dur: 2.6s; --twinkle-delay: 0.9s;" />
+
+          <g class="animate-twinkle" style="--twinkle-dur: 3s; --twinkle-delay: 0s; transform-origin: 90px 22px;">
+            <circle cx="90" cy="22" r="13" fill="#E8C568" fill-opacity="0.22" />
+            <path
+              d="M90 9L93.4 17.6L102.6 18.3L95.5 24.3L97.7 33.3L90 28.4L82.3 33.3L84.5 24.3L77.4 18.3L86.6 17.6L90 9Z"
+              fill="#FFFDF9"
+              stroke="#E8C568"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-cream-50 leading-[1.1] drop-shadow-sm">
+        Feliz Natal, meu amor! <span class="text-gold-300">❤️</span>
+      </h1>
+
+      <p class="mt-3.5 max-w-md text-sm sm:text-base font-normal text-cream-200/90 leading-relaxed">
+        Preparei um cantinho especial para você neste Natal, com todo o carinho que sinto por você.
+      </p>
+
+      <div class="mt-8">
+        <button
+          id="open-gift-btn"
+          type="button"
+          class="animate-pulse-gold group inline-flex items-center justify-center gap-2.5 rounded-full border border-gold-300/80 bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 px-8 py-4 text-sm sm:text-base font-bold text-wine-950 shadow-2xl transition-all duration-300 hover:scale-[1.03] hover:brightness-105 active:scale-[0.98]"
+        >
+          <span>Abrir meu presente</span>
+          <span class="transition-transform duration-300 group-hover:scale-110">❤️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="gift-content" class="relative bg-cream-100 text-wine-900">
+    <section
+      id="message-section"
+      class="relative mx-auto max-w-3xl px-5 pt-20 pb-16 sm:pt-24 sm:pb-20"
+    >
+      <div
+        id="letter-card"
+        class="reveal-on-scroll paper-texture relative rounded-3xl border border-gold-400/35 px-6 pt-12 pb-10 sm:px-12 sm:pt-14 sm:pb-12 shadow-[0_20px_50px_rgba(46,7,13,0.08)]"
+      >
+        <div
+          id="letter-ribbon"
+          class="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center"
+          aria-hidden="true"
+        >
+          <svg class="w-16 h-12 drop-shadow-md" viewBox="0 0 80 56" fill="none">
+            <path d="M40 24C28 10 10 12 12 24C14 34 30 29 40 24Z" fill="#8E1728" stroke="#D4AF37" stroke-width="1.5" />
+            <path d="M40 24C52 10 70 12 68 24C66 34 50 29 40 24Z" fill="#8E1728" stroke="#D4AF37" stroke-width="1.5" />
+            <path d="M36 27L24 50L33 46L39 53L41 28Z" fill="#6D111E" stroke="#D4AF37" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M44 27L56 50L47 46L41 53L39 28Z" fill="#6D111E" stroke="#D4AF37" stroke-width="1.2" stroke-linejoin="round" />
+            <rect x="34" y="19" width="12" height="11" rx="3.5" fill="#D4AF37" stroke="#FFFDF9" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold-500/60"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">
+            Para você
+          </span>
+          <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold-500/60"></span>
+        </div>
+
+        <div class="space-y-5 font-serif text-xl sm:text-[23px] leading-[1.72] text-wine-900">
+          <p class="font-semibold text-2xl sm:text-[28px] text-wine-800">
+            Meu amor,
+          </p>
+
+          <p>
+            Neste Natal, meu pensamento vai direto para você. Mesmo com a distância entre a gente, você continua sendo a parte mais bonita dos meus dias e o motivo de tantos sorrisos sinceros que aparecem sem eu nem perceber.
+          </p>
+
+          <p>
+            Confesso que a saudade aperta, principalmente em datas como hoje, quando a gente só queria estar perto, dividindo o mesmo espaço, conversando sem pressa e aproveitando a noite juntos. Mas o que eu sinto por você é maior que qualquer distância e me dá certeza de que cada espera vai valer a pena.
+          </p>
+
+          <p>
+            Que este Natal traga paz para o seu coração, leveza para os seus dias e a certeza de que você tem alguém aqui torcendo por você e te amando de verdade. Que venham muitos outros Natais ao seu lado, finalmente pertinho.
+          </p>
+
+          <p class="pt-2 italic text-wine-800 font-medium">
+            Com todo o meu amor, hoje e sempre.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="cards-section"
+      class="relative mx-auto max-w-5xl px-5 py-14 sm:py-20"
+    >
+      <div class="reveal-on-scroll text-center max-w-xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">
+          Toque para virar
+        </span>
+        <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-semibold text-wine-900">
+          Três cartõezinhos pra você
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-wine-800/80">
+          Cada cartão guarda um pedacinho do que eu sinto e do que eu ainda quero viver com você.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+        <div class="reveal-on-scroll perspective-1200 h-72 sm:h-80" style="transition-delay: 60ms;">
+          <button
+            type="button"
+            data-flip-card
+            aria-pressed="false"
+            aria-label="Cartão 1: Saudade. Clique para virar."
+            class="flip-card-inner relative w-full h-full preserve-3d transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded-2xl"
+          >
+            <div
+              class="backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-gold-400/40 p-6 sm:p-7 shadow-[0_14px_34px_rgba(46,7,13,0.14)]"
+              style="background: linear-gradient(155deg, #4A0B14 0%, #2E070D 100%);"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
+                  Cartão 01
+                </span>
+                <span class="text-lg text-gold-300">✦</span>
+              </div>
+
+              <div class="my-auto text-center py-4">
+                <p class="font-serif text-3xl sm:text-4xl font-semibold text-cream-50">
+                  Saudade
+                </p>
+                <div class="mx-auto mt-3 h-[1px] w-12 bg-gold-400/60"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-cream-200/75">
+                <span>Toque para ler</span>
+                <span class="text-gold-300 font-semibold">Virar ↻</span>
+              </div>
+            </div>
+
+            <div
+              class="backface-hidden rotate-y-180 paper-texture absolute inset-0 flex flex-col justify-between rounded-2xl border-2 border-gold-400/60 p-6 sm:p-7 shadow-[0_16px_36px_rgba(46,7,13,0.12)]"
+            >
+              <div class="flex items-center justify-between border-b border-gold-400/25 pb-3">
+                <span class="font-serif text-xl font-semibold text-wine-800">Saudade</span>
+                <span class="text-xs font-semibold text-gold-600">01 / 03</span>
+              </div>
+
+              <p class="my-auto font-serif text-lg sm:text-xl leading-relaxed text-wine-900">
+                A saudade que eu sinto de você não pesa de um jeito ruim — ela só mostra o tamanho do espaço especial que você ocupou dentro de mim.
+              </p>
+
+              <div class="flex items-center justify-between pt-2 text-xs text-wine-800/70">
+                <span>Com carinho</span>
+                <span class="font-semibold text-wine-700">Voltar ↻</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="reveal-on-scroll perspective-1200 h-72 sm:h-80" style="transition-delay: 140ms;">
+          <button
+            type="button"
+            data-flip-card
+            aria-pressed="false"
+            aria-label="Cartão 2: O que eu amo em você. Clique para virar."
+            class="flip-card-inner relative w-full h-full preserve-3d transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded-2xl"
+          >
+            <div
+              class="backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-gold-400/40 p-6 sm:p-7 shadow-[0_14px_34px_rgba(46,7,13,0.14)]"
+              style="background: linear-gradient(155deg, #5A0E18 0%, #2E070D 100%);"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
+                  Cartão 02
+                </span>
+                <span class="text-lg text-gold-300">✦</span>
+              </div>
+
+              <div class="my-auto text-center py-4">
+                <p class="font-serif text-3xl sm:text-4xl font-semibold text-cream-50 leading-tight">
+                  O que eu amo em você
+                </p>
+                <div class="mx-auto mt-3 h-[1px] w-12 bg-gold-400/60"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-cream-200/75">
+                <span>Toque para ler</span>
+                <span class="text-gold-300 font-semibold">Virar ↻</span>
+              </div>
+            </div>
+
+            <div
+              class="backface-hidden rotate-y-180 paper-texture absolute inset-0 flex flex-col justify-between rounded-2xl border-2 border-gold-400/60 p-6 sm:p-7 shadow-[0_16px_36px_rgba(46,7,13,0.12)]"
+            >
+              <div class="flex items-center justify-between border-b border-gold-400/25 pb-3">
+                <span class="font-serif text-xl font-semibold text-wine-800">O que eu amo em você</span>
+                <span class="text-xs font-semibold text-gold-600">02 / 03</span>
+              </div>
+
+              <p class="my-auto font-serif text-lg sm:text-xl leading-relaxed text-wine-900">
+                Amo o seu jeito de ser, a leveza que você traz quando fala comigo e como você consegue transformar qualquer conversa simples no melhor momento do meu dia.
+              </p>
+
+              <div class="flex items-center justify-between pt-2 text-xs text-wine-800/70">
+                <span>De verdade</span>
+                <span class="font-semibold text-wine-700">Voltar ↻</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="reveal-on-scroll perspective-1200 h-72 sm:h-80" style="transition-delay: 220ms;">
+          <button
+            type="button"
+            data-flip-card
+            aria-pressed="false"
+            aria-label="Cartão 3: Nosso futuro. Clique para virar."
+            class="flip-card-inner relative w-full h-full preserve-3d transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded-2xl"
+          >
+            <div
+              class="backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-gold-400/40 p-6 sm:p-7 shadow-[0_14px_34px_rgba(46,7,13,0.14)]"
+              style="background: linear-gradient(155deg, #4A0B14 0%, #2E070D 100%);"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
+                  Cartão 03
+                </span>
+                <span class="text-lg text-gold-300">✦</span>
+              </div>
+
+              <div class="my-auto text-center py-4">
+                <p class="font-serif text-3xl sm:text-4xl font-semibold text-cream-50">
+                  Nosso futuro
+                </p>
+                <div class="mx-auto mt-3 h-[1px] w-12 bg-gold-400/60"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-cream-200/75">
+                <span>Toque para ler</span>
+                <span class="text-gold-300 font-semibold">Virar ↻</span>
+              </div>
+            </div>
+
+            <div
+              class="backface-hidden rotate-y-180 paper-texture absolute inset-0 flex flex-col justify-between rounded-2xl border-2 border-gold-400/60 p-6 sm:p-7 shadow-[0_16px_36px_rgba(46,7,13,0.12)]"
+            >
+              <div class="flex items-center justify-between border-b border-gold-400/25 pb-3">
+                <span class="font-serif text-xl font-semibold text-wine-800">Nosso futuro</span>
+                <span class="text-xs font-semibold text-gold-600">03 / 03</span>
+              </div>
+
+              <p class="my-auto font-serif text-lg sm:text-xl leading-relaxed text-wine-900">
+                Mal posso esperar pelo dia em que a distância vai ficar pra trás e a gente vai comemorar o Natal lado a lado, construindo histórias que são só nossas.
+              </p>
+
+              <div class="flex items-center justify-between pt-2 text-xs text-wine-800/70">
+                <span>Sempre com você</span>
+                <span class="font-semibold text-wine-700">Voltar ↻</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="final-gift-section"
+      class="relative mx-auto max-w-2xl px-5 pt-10 pb-28 sm:pt-14 sm:pb-32 text-center"
+    >
+      <div class="reveal-on-scroll flex flex-col items-center">
+        <div class="relative inline-flex flex-col items-center">
+          <div id="gift-sparkles" class="pointer-events-none absolute inset-0 z-20" aria-hidden="true"></div>
+
+          <button
+            id="final-gift-box"
+            type="button"
+            aria-label="Abrir caixa de presente"
+            class="gift-box-btn group relative flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded-3xl p-4 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+          >
+            <svg
+              class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-[0_18px_32px_rgba(46,7,13,0.22)] overflow-visible"
+              viewBox="0 0 200 200"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="boxBodyGrad" x1="100" y1="76" x2="100" y2="180" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8E1728" />
+                  <stop offset="100%" stop-color="#4A0B14" />
+                </linearGradient>
+                <linearGradient id="boxLidGrad" x1="100" y1="46" x2="100" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A61C30" />
+                  <stop offset="100%" stop-color="#6D111E" />
+                </linearGradient>
+                <linearGradient id="goldRibbonGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F5E0A3" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#9E7B19" />
+                </linearGradient>
+              </defs>
+
+              <ellipse cx="100" cy="184" rx="58" ry="8" fill="rgba(46,7,13,0.22)" />
+
+              <rect
+                x="36"
+                y="78"
+                width="128"
+                height="100"
+                rx="10"
+                fill="url(#boxBodyGrad)"
+                stroke="#D4AF37"
+                stroke-width="2"
+              />
+              <rect x="91" y="78" width="18" height="100" fill="url(#goldRibbonGrad)" />
+
+              <g id="gift-lid" class="gift-lid" style="transform-origin: 100px 66px;">
+                <rect
+                  x="28"
+                  y="52"
+                  width="144"
+                  height="28"
+                  rx="8"
+                  fill="url(#boxLidGrad)"
+                  stroke="#E8C568"
+                  stroke-width="2"
+                />
+                <rect x="91" y="52" width="18" height="28" fill="url(#goldRibbonGrad)" />
+
+                <path
+                  d="M100 52C84 30 56 32 60 47C63 56 86 54 100 52Z"
+                  fill="url(#goldRibbonGrad)"
+                  stroke="#FFFDF9"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M100 52C116 30 144 32 140 47C137 56 114 54 100 52Z"
+                  fill="url(#goldRibbonGrad)"
+                  stroke="#FFFDF9"
+                  stroke-width="1.2"
+                />
+                <circle cx="100" cy="51" r="7" fill="#FFFDF9" stroke="#D4AF37" stroke-width="2" />
+              </g>
+            </svg>
+
+            <span
+              id="gift-box-hint"
+              class="mt-2 inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-cream-50 px-5 py-2 text-xs sm:text-sm font-semibold text-wine-800 shadow-sm transition-all duration-300 group-hover:border-gold-500 group-hover:bg-gold-200/30"
+            >
+              <span>Toque para abrir a caixinha</span>
+              <span>🎁</span>
+            </span>
+          </button>
+        </div>
+
+        <div
+          id="final-secret-message"
+          class="final-message-hidden mt-8 w-full max-w-xl"
+          aria-live="polite"
+        >
+          <div class="paper-texture rounded-3xl border-2 border-gold-400/60 px-6 py-8 sm:px-10 sm:py-10 shadow-[0_20px_50px_rgba(46,7,13,0.12)]">
+            <div class="text-2xl text-gold-500 mb-3" aria-hidden="true">✦ ♥ ✦</div>
+            <p class="font-serif text-2xl sm:text-[27px] leading-[1.65] text-wine-900">
+              Você é o meu presente favorito, não só hoje, mas em todos os dias em que eu tenho a sorte de te ter na minha vida. Feliz Natal, meu amor — que o nosso abraço chegue logo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const heroSection = document.getElementById('hero-section');
+      const openGiftBtn = document.getElementById('open-gift-btn');
+      const messageSection = document.getElementById('message-section');
+      const letterCard = document.getElementById('letter-card');
+      const letterRibbon = document.getElementById('letter-ribbon');
+      const curtainStage = document.getElementById('curtain-stage');
+      const heroLightsContainer = document.getElementById('hero-lights');
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const finalGiftBox = document.getElementById('final-gift-box');
+      const finalGiftLid = document.getElementById('gift-lid');
+      const finalGiftHint = document.getElementById('gift-box-hint');
+      const finalSecretMessage = document.getElementById('final-secret-message');
+      const giftSparkles = document.getElementById('gift-sparkles');
+
+      const musicToggle = document.getElementById('music-toggle');
+      const musicLabel = document.getElementById('music-label');
+      const musicBars = Array.from(document.querySelectorAll('.music-bar'));
+
+      function buildHeroLights() {
+        if (!heroLightsContainer) return;
+        const count = window.innerWidth < 640 ? 16 : 28;
+        const colors = ['#FFFDF9', '#F5E0A3', '#E8C568', '#D4AF37'];
+
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('span');
+          const size = 3 + (i % 4) * 1.5;
+          const color = colors[i % colors.length];
+          const left = ((i * 37) % 94) + 3;
+          const top = ((i * 53) % 88) + 6;
+          const dur = (2.1 + (i % 5) * 0.55).toFixed(1) + 's';
+          const delay = ((i % 7) * 0.35).toFixed(1) + 's';
+
+          dot.style.position = 'absolute';
+          dot.style.left = left + '%';
+          dot.style.top = top + '%';
+          dot.style.width = size + 'px';
+          dot.style.height = size + 'px';
+          dot.style.borderRadius = '9999px';
+          dot.style.backgroundColor = color;
+          dot.style.boxShadow = `0 0 ${size * 3}px ${color}`;
+          dot.style.setProperty('--twinkle-dur', dur);
+          dot.style.setProperty('--twinkle-delay', delay);
+          dot.className = 'animate-twinkle';
+          heroLightsContainer.appendChild(dot);
+        }
+      }
+      buildHeroLights();
+
+      let width = 0;
+      let height = 0;
+      let snowBoost = 1;
+      let flakes = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createFlakes() {
+        const total = width < 640 ? 42 : 76;
+        flakes = Array.from({ length: total }, (_, idx) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.4 + Math.random() * 2.8,
+          speedY: 0.55 + Math.random() * 1.15,
+          drift: 0.4 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          isGold: idx % 4 === 0,
+          alpha: 0.45 + Math.random() * 0.5,
+        }));
+      }
+
+      resizeCanvas();
+      createFlakes();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        createFlakes();
+      });
+
+      function renderSnow() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += 0.018 * snowBoost;
+          f.y += f.speedY * snowBoost;
+          f.x += Math.sin(f.phase) * f.drift * snowBoost;
+
+          if (f.y > height + 12) {
+            f.y = -12;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 14) f.x = -14;
+          if (f.x < -14) f.x = width + 14;
+
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, f.alpha * (snowBoost > 1 ? 1.2 : 1));
+          if (f.isGold) {
+            ctx.fillStyle = '#E8C568';
+            ctx.shadowColor = 'rgba(232, 197, 104, 0.75)';
+            ctx.shadowBlur = 7;
+          } else {
+            ctx.fillStyle = '#FFFDF9';
+            ctx.shadowColor = 'rgba(255, 253, 249, 0.35)';
+            ctx.shadowBlur = 4;
+          }
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderSnow);
+      }
+      requestAnimationFrame(renderSnow);
+
+      let isOpening = false;
+      openGiftBtn.addEventListener('click', () => {
+        unlockAndStartMusic();
+        if (isOpening) return;
+        isOpening = true;
+
+        snowBoost = 2.4;
+        setTimeout(() => {
+          snowBoost = 1;
+        }, 1800);
+
+        heroSection.classList.add('hero-leaving');
+        curtainStage.classList.add('active');
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            curtainStage.classList.add('beam-on');
+          });
+        });
+
+        setTimeout(() => {
+          curtainStage.classList.add('open');
+          messageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+          letterCard.classList.add('is-visible', 'letter-unfolding');
+          if (letterRibbon) {
+            letterRibbon.classList.add('ribbon-dropping');
+          }
+        }, 260);
+
+        setTimeout(() => {
+          curtainStage.classList.remove('active', 'beam-on', 'open');
+          isOpening = false;
+        }, 1500);
+      });
+
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      const flipCards = document.querySelectorAll('[data-flip-card]');
+      flipCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          unlockAndStartMusic();
+          const flipped = card.classList.toggle('rotate-y-180');
+          card.setAttribute('aria-pressed', String(flipped));
+        });
+      });
+
+      let giftBoxOpened = false;
+      function spawnCelebrationParticles() {
+        if (!giftSparkles) return;
+        const symbols = ['✦', '♥', '✧', '❤'];
+        const colors = ['#D4AF37', '#8E1728', '#E8C568', '#B58E22'];
+
+        for (let i = 0; i < 20; i++) {
+          const el = document.createElement('span');
+          const sym = symbols[i % symbols.length];
+          const col = colors[i % colors.length];
+          const angle = (Math.PI * 2 * i) / 20;
+          const dist = 48 + Math.random() * 64;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist - 28;
+          const dur = (1.2 + Math.random() * 0.8).toFixed(2) + 's';
+
+          el.textContent = sym;
+          el.className = 'sparkle-particle font-serif font-bold';
+          el.style.left = '50%';
+          el.style.top = '45%';
+          el.style.color = col;
+          el.style.fontSize = (14 + (i % 3) * 4) + 'px';
+          el.style.setProperty('--spark-dur', dur);
+          el.style.transform = `translate(${tx}px, ${ty}px)`;
+          giftSparkles.appendChild(el);
+
+          setTimeout(() => {
+            el.remove();
+          }, 2100);
+        }
+      }
+
+      finalGiftBox.addEventListener('click', () => {
+        unlockAndStartMusic();
+        if (giftBoxOpened) return;
+        giftBoxOpened = true;
+
+        finalGiftBox.classList.add('is-shaking');
+        spawnCelebrationParticles();
+
+        setTimeout(() => {
+          finalGiftLid.classList.add('is-open');
+          if (finalGiftHint) {
+            finalGiftHint.textContent = 'Aberto com carinho';
+          }
+        }, 180);
+
+        setTimeout(() => {
+          finalSecretMessage.classList.remove('final-message-hidden');
+          finalSecretMessage.classList.add('final-message-revealed');
+          finalSecretMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 560);
+      });
+
+      let audioCtx = null;
+      let isPlayingMusic = false;
+      let musicTimer = null;
+      let noteIndex = 0;
+      let barAnimTimer = null;
+
+      const silentNightNotes = [
+        [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 2.0],
+        [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 2.0],
+        [587.33, 1.5], [587.33, 0.5], [493.88, 2.0],
+        [523.25, 1.5], [523.25, 0.5], [392.00, 2.0],
+        [440.00, 1.5], [440.00, 0.5], [523.25, 1.0], [493.88, 0.5], [440.00, 0.5],
+        [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 2.0],
+        [440.00, 1.5], [440.00, 0.5], [523.25, 1.0], [493.88, 0.5], [440.00, 0.5],
+        [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 2.0],
+        [587.33, 1.5], [587.33, 0.5], [659.25, 1.0], [587.33, 0.5], [493.88, 0.5],
+        [523.25, 2.0], [659.25, 2.0],
+        [523.25, 0.75], [392.00, 0.75], [329.63, 0.75],
+        [392.00, 1.0], [369.99, 0.75], [329.63, 1.0], [293.66, 2.5],
+      ];
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playMusicBoxNote(freq, durationBeats) {
+        const ctxNow = ensureAudioContext();
+        if (!ctxNow || !isPlayingMusic) return;
+
+        const beatSec = 0.44;
+        const duration = Math.max(0.18, durationBeats * beatSec * 0.92);
+        const now = ctxNow.currentTime;
+
+        const oscMain = ctxNow.createOscillator();
+        const oscOver = ctxNow.createOscillator();
+        const gainNode = ctxNow.createGain();
+        const overGain = ctxNow.createGain();
+
+        oscMain.type = 'sine';
+        oscMain.frequency.setValueAtTime(freq, now);
+
+        oscOver.type = 'triangle';
+        oscOver.frequency.setValueAtTime(freq * 2, now);
+
+        gainNode.gain.setValueAtTime(0.0001, now);
+        gainNode.gain.linearRampToValueAtTime(0.085, now + 0.018);
+        gainNode.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        overGain.gain.setValueAtTime(0.0001, now);
+        overGain.gain.linearRampToValueAtTime(0.018, now + 0.012);
+        overGain.gain.exponentialRampToValueAtTime(0.0004, now + duration * 0.65);
+
+        oscMain.connect(gainNode);
+        oscOver.connect(overGain);
+        gainNode.connect(ctxNow.destination);
+        overGain.connect(ctxNow.destination);
+
+        oscMain.start(now);
+        oscOver.start(now);
+        oscMain.stop(now + duration + 0.03);
+        oscOver.stop(now + duration + 0.03);
+      }
+
+      function scheduleNextNote() {
+        if (!isPlayingMusic) return;
+        const [freq, beats] = silentNightNotes[noteIndex % silentNightNotes.length];
+        playMusicBoxNote(freq, beats);
+        noteIndex++;
+
+        const delayMs = beats * 440;
+        musicTimer = setTimeout(scheduleNextNote, delayMs);
+      }
+
+      function updateMusicUi(playing) {
+        if (playing) {
+          musicLabel.textContent = 'Noite Feliz • Tocando';
+          if (!barAnimTimer) {
+            barAnimTimer = setInterval(() => {
+              musicBars.forEach((bar) => {
+                const h = 4 + Math.floor(Math.random() * 12);
+                bar.style.height = h + 'px';
+              });
+            }, 190);
+          }
+        } else {
+          musicLabel.textContent = 'Noite Feliz • Pausada';
+          if (barAnimTimer) {
+            clearInterval(barAnimTimer);
+            barAnimTimer = null;
+          }
+          musicBars.forEach((bar, i) => {
+            bar.style.height = i === 1 ? '8px' : '5px';
+          });
+        }
+      }
+
+      function startMusic() {
+        if (isPlayingMusic) return;
+        const ctxNow = ensureAudioContext();
+        if (!ctxNow) return;
+        isPlayingMusic = true;
+        updateMusicUi(true);
+        scheduleNextNote();
+      }
+
+      function stopMusic() {
+        isPlayingMusic = false;
+        if (musicTimer) {
+          clearTimeout(musicTimer);
+          musicTimer = null;
+        }
+        updateMusicUi(false);
+      }
+
+      let autoUnlockDone = false;
+      function unlockAndStartMusic() {
+        ensureAudioContext();
+        if (!isPlayingMusic && !autoUnlockDone) {
+          autoUnlockDone = true;
+          startMusic();
+        } else if (audioCtx && audioCtx.state === 'suspended' && isPlayingMusic) {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      musicToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isPlayingMusic) {
+          autoUnlockDone = true;
+          stopMusic();
+        } else {
+          autoUnlockDone = true;
+          startMusic();
+        }
+      });
+
+      window.addEventListener('load', () => {
+        updateMusicUi(false);
+        setTimeout(() => {
+          const ctxTest = ensureAudioContext();
+          if (ctxTest && ctxTest.state === 'running') {
+            autoUnlockDone = true;
+            startMusic();
+          }
+        }, 120);
+      });
+
+      ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+        window.addEventListener(
+          evt,
+          () => {
+            unlockAndStartMusic();
+          },
+          { passive: true }
+        );
+      });
+    })();
+  </script>
+</body>
+</html>
